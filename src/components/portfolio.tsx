@@ -34,6 +34,31 @@ export function Portfolio() {
       </h2>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
+          <ProjectLink
+            href="https://offsitebudget.com"
+            name="OffsiteBudget.com"
+          />
+          <p className="text-muted-foreground">
+            A tool for planning and comparing budgets for company offsites and
+            workshops. Instead of juggling multiple spreadsheets to estimate
+            flights, hotels, and per-diems for distributed teams, it lets you
+            model different locations and scenarios in minutes. I built it after
+            repeatedly running into the same messy Excel process when planning
+            team gatherings.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <ProjectLink href="https://bragjournal.io" name="BragJournal.io" />
+          <p className="text-muted-foreground">
+            A simple tool that helps people keep track of their professional
+            achievements over time. Users can quickly capture small wins
+            throughout the week and the app turns them into structured summaries
+            that are useful for performance reviews, promotions, or updating a
+            résumé. The goal is to make it effortless to remember the impact of
+            your work.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
           <ProjectLink href="https://epicforge.app" name="EpicForge.app" />
           <p className="text-muted-foreground">
             A SaaS tool for Jira power users to quickly clone issue based on
