@@ -35,6 +35,20 @@ export function Portfolio() {
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <ProjectLink
+            href="https://www.npmjs.com/package/kagishi-cli"
+            name="Kagishi"
+            githubLink="https://github.com/w00kie/kagishi"
+          />
+          <p className="text-muted-foreground">
+            An open-source Bun CLI for generating structured API tokens in the
+            style of Stripe, Clerk, and OpenAI keys. It produces prefix-based,
+            shell-safe secrets such as <code>sk_live_...</code> and{" "}
+            <code>whsec_live_...</code>, with sensible production defaults and
+            a guided interactive wizard.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <ProjectLink
             href="https://offsitebudget.com"
             name="OffsiteBudget.com"
           />
