@@ -43,8 +43,8 @@ export function Portfolio() {
             An open-source Bun CLI for generating structured API tokens in the
             style of Stripe, Clerk, and OpenAI keys. It produces prefix-based,
             shell-safe secrets such as <code>sk_live_...</code> and{" "}
-            <code>whsec_live_...</code>, with sensible production defaults and
-            a guided interactive wizard.
+            <code>whsec_live_...</code>, with sensible production defaults and a
+            guided interactive wizard.
           </p>
         </div>
         <div className="flex flex-col gap-2">
@@ -62,7 +62,7 @@ export function Portfolio() {
           </p>
         </div>
         <div className="flex flex-col gap-2">
-          <ProjectLink href="https://bragjournal.io" name="BragJournal.io" />
+          <ProjectLink href="https://bragjournal.ai" name="BragJournal.ai" />
           <p className="text-muted-foreground">
             A simple tool that helps people keep track of their professional
             achievements over time. Users can quickly capture small wins
@@ -73,17 +73,8 @@ export function Portfolio() {
           </p>
         </div>
         <div className="flex flex-col gap-2">
-          <ProjectLink href="https://epicforge.app" name="EpicForge.app" />
-          <p className="text-muted-foreground">
-            A SaaS tool for Jira power users to quickly clone issue based on
-            their own templates. It automates repetitive tasks, simplifies
-            project management, and streamlines workflows for recurring
-            projects.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
           <ProjectLink
-            href="/jpn-inheritance-tax/"
+            href="https://japanfinance.tools"
             name="Japanese Inheritance Tax Calculator"
             githubLink="https://github.com/w00kie/jpn-inheritance-tax"
           />
@@ -91,6 +82,15 @@ export function Portfolio() {
             A simple Japanese Inheritance Tax Calculator. It is meant to cover
             the case of a foreigner in Japan receiving an inheritance from
             abroad with all other heirs outside of Japan.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <ProjectLink href="https://epicforge.app" name="EpicForge.app" />
+          <p className="text-muted-foreground">
+            A SaaS tool for Jira power users to quickly clone issue based on
+            their own templates. It automates repetitive tasks, simplifies
+            project management, and streamlines workflows for recurring
+            projects.
           </p>
         </div>
         <div className="flex flex-col gap-2">

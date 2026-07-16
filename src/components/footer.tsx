@@ -1,7 +1,7 @@
-import { Instagram } from "lucide-react";
-import PuraIcon from "@/assets/pura-icon.svg?react";
-import Linkedin from "@/assets/linkedin.svg?react";
 import Github from "@/assets/github.svg?react";
+import Instagram from "@/assets/instagram.svg?react";
+import Linkedin from "@/assets/linkedin.svg?react";
+import PuraIcon from "@/assets/pura-icon.svg?react";
 import Twitter from "@/assets/twitter.svg?react";
 
 export function Footer() {

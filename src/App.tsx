@@ -1,6 +1,6 @@
-import { ThemeProvider } from "@/components/theme-provider";
 import { Greetings } from "@/components/greetings";
 import { Portfolio } from "@/components/portfolio";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Footer } from "./components/footer";
 
 function App() {
