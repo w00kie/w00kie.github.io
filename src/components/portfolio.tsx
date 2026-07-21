@@ -102,14 +102,14 @@ export function Portfolio() {
         </div>
         <div className="flex flex-col gap-2">
           <ProjectLink
-            href="https://sunset.io"
-            name="Sunset.io"
+            href="https://sunset.rejete.com"
+            name="Sunsetter"
             githubLink="https://github.com/w00kie/sunsetter"
           />
           <p className="text-muted-foreground">
-            A python web app running on GCP that can calculate, given a point of
-            view and a point of interest (selected on a google map) on which day
-            of the year the sun will rise or set in this direction.
+            A python web app running on Cloudflare workers that can calculate,
+            given a point of view and a point of interest (selected on a map) on
+            which day of the year the sun will rise or set in this direction.
           </p>
         </div>
       </div>
