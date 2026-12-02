@@ -34,6 +34,15 @@ export function Portfolio() {
       </h2>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
+          <ProjectLink href="https://rsu.japanfinance.tools" name="RSU Buddy" />
+          <p className="text-muted-foreground">
+            A tool for tracking RSU vests, employee stock purchases, dividends,
+            and stock sales for tax season in Japan. It summarizes your income
+            and realized gains in yen by year to help you prepare your tax
+            return.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2">
           <ProjectLink
             href="https://www.npmjs.com/package/kagishi-cli"
             name="Kagishi"
