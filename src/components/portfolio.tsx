@@ -24,17 +24,16 @@ const featured = [
     style: "offsite",
   },
   {
-    name: "Sunsetter",
-    type: "Sun planning",
-    href: "https://sunset.rejete.com",
-    source: "https://github.com/w00kie/sunsetter",
+    name: "BragJournal",
+    type: "Career tools",
+    href: "https://bragjournal.ai",
     description:
-      "Pick two points on a map to find when the sun rises or sets in that direction.",
+      "Save wins and feedback as they happen, then turn them into a draft for your next performance review.",
     image: {
-      src: "/work/sunsetter.webp",
-      alt: "Sunsetter map with a line from the viewpoint to the horizon and matching sun alignment dates",
+      src: "/work/bragjournal.webp",
+      alt: "BragJournal dashboard with achievements and review documents",
     },
-    style: "sunsetter",
+    style: "brag",
   },
   {
     name: "Japanese Inheritance Tax Calculator",
@@ -50,16 +49,17 @@ const featured = [
     style: "inheritance",
   },
   {
-    name: "BragJournal",
-    type: "Career tools",
-    href: "https://bragjournal.ai",
+    name: "Sunsetter",
+    type: "Sun planning",
+    href: "https://sunset.rejete.com",
+    source: "https://github.com/w00kie/sunsetter",
     description:
-      "Save wins and feedback as they happen, then turn them into a draft for your next performance review.",
+      "Pick two points on a map to find when the sun rises or sets in that direction.",
     image: {
-      src: "/work/bragjournal.webp",
-      alt: "BragJournal dashboard with achievements and review documents",
+      src: "/work/sunsetter.webp",
+      alt: "Sunsetter map with a line from the viewpoint to the horizon and matching sun alignment dates",
     },
-    style: "brag",
+    style: "sunsetter",
   },
   {
     name: "Kagishi",
