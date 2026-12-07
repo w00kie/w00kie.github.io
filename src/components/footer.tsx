@@ -1,10 +1,15 @@
+import Github from "@/assets/github.svg?react";
+import Instagram from "@/assets/instagram.svg?react";
+import Linkedin from "@/assets/linkedin.svg?react";
+import X from "@/assets/x.svg?react";
+
 const links = [
-  ["GitHub", "https://github.com/w00kie"],
-  ["LinkedIn", "https://linkedin.com/in/frejete"],
+  ["GitHub", "https://github.com/w00kie", Github],
+  ["LinkedIn", "https://linkedin.com/in/frejete", Linkedin],
   ["Blog", "https://w00kie.com"],
-  ["X", "https://x.com/w00kie"],
-  ["Instagram", "https://instagram.com/w00kie"],
-];
+  ["X", "https://x.com/w00kie", X],
+  ["Instagram", "https://instagram.com/w00kie", Instagram],
+] as const;
 
 export function Footer() {
   return (
@@ -15,10 +20,15 @@ export function Footer() {
             Find me online<span>.</span>
           </h2>
           <ul>
-            {links.map(([name, href]) => (
+            {links.map(([name, href, Icon]) => (
               <li key={name}>
                 <a href={href}>
-                  {name} <span aria-hidden="true">↗</span>
+                  {name}
+                  {Icon ? (
+                    <Icon aria-hidden="true" />
+                  ) : (
+                    <span aria-hidden="true">↗</span>
+                  )}
                 </a>
               </li>
             ))}

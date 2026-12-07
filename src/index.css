@@ -261,6 +261,12 @@ h2 {
 .brag {
   background: radial-gradient(ellipse at 50% 85%, #9890bc, #4c445f);
 }
+.sunsetter {
+  background: radial-gradient(ellipse at 50% 85%, #9b8356, #504830);
+}
+.inheritance {
+  background: radial-gradient(ellipse at 50% 85%, #75978c, #344c47);
+}
 .kagishi {
   align-items: center;
   background: radial-gradient(ellipse at 50% 65%, #546255, #292f29);
@@ -394,11 +400,19 @@ h2 {
   color: var(--muted);
 }
 .site-footer li a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding-block: 0.3rem;
 }
-.site-footer li span {
+.site-footer li span,
+.site-footer li svg {
   color: var(--accent);
+}
+.site-footer li svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
 }
 .back-top {
   display: grid;

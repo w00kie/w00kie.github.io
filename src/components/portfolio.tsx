@@ -24,6 +24,32 @@ const featured = [
     style: "offsite",
   },
   {
+    name: "Sunsetter",
+    type: "Sun planning",
+    href: "https://sunset.rejete.com",
+    source: "https://github.com/w00kie/sunsetter",
+    description:
+      "Pick two points on a map to find when the sun rises or sets in that direction.",
+    image: {
+      src: "/work/sunsetter.webp",
+      alt: "Sunsetter map with a line from the viewpoint to the horizon and matching sun alignment dates",
+    },
+    style: "sunsetter",
+  },
+  {
+    name: "Japanese Inheritance Tax Calculator",
+    type: "Japan finance",
+    href: "https://japanfinance.tools",
+    source: "https://github.com/w00kie/jpn-inheritance-tax",
+    description:
+      "Estimate Japanese inheritance tax for a cross-border inheritance when the other heirs live overseas.",
+    image: {
+      src: "/work/inheritance-tax.webp",
+      alt: "Japanese Inheritance Tax Calculator with an estate and heir scenario",
+    },
+    style: "inheritance",
+  },
+  {
     name: "BragJournal",
     type: "Career tools",
     href: "https://bragjournal.ai",
@@ -48,15 +74,8 @@ const featured = [
 
 const more = [
   {
-    name: "Japanese Inheritance Tax Calculator",
-    href: "https://japanfinance.tools",
-    source: "https://github.com/w00kie/jpn-inheritance-tax",
-    description:
-      "Estimate Japanese inheritance tax for a cross-border inheritance when the other heirs live overseas.",
-  },
-  {
     name: "Epic Forge",
-    href: "https://epicforge.app",
+    status: "Shut down",
     description:
       "Create sets of Jira issues from reusable templates and export them as CSV.",
   },
@@ -64,13 +83,6 @@ const more = [
     name: "StellarID",
     href: "https://stellarid.io",
     description: "Set up federated Stellar addresses on your own domain.",
-  },
-  {
-    name: "Sunsetter",
-    href: "https://sunset.rejete.com",
-    source: "https://github.com/w00kie/sunsetter",
-    description:
-      "Pick two points on a map to find when the sun rises or sets in that direction.",
   },
 ];
 
@@ -156,20 +168,18 @@ export function Portfolio() {
             <li key={project.name}>
               <div>
                 <h3>
-                  <a href={project.href}>
-                    {project.name} <span aria-hidden="true">↗</span>
-                  </a>
+                  {project.href ? (
+                    <a href={project.href}>
+                      {project.name} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    project.name
+                  )}
                 </h3>
                 <p>{project.description}</p>
               </div>
-              {project.source && (
-                <a
-                  className="source-link"
-                  href={project.source}
-                  aria-label={`${project.name} source on GitHub`}
-                >
-                  Source <span aria-hidden="true">↗</span>
-                </a>
+              {project.status && (
+                <span className="eyebrow">{project.status}</span>
               )}
             </li>
           ))}
