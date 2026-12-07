@@ -1,59 +1,33 @@
-import Github from "@/assets/github.svg?react";
-import Instagram from "@/assets/instagram.svg?react";
-import Linkedin from "@/assets/linkedin.svg?react";
-import PuraIcon from "@/assets/pura-icon.svg?react";
-import Twitter from "@/assets/twitter.svg?react";
+const links = [
+  ["GitHub", "https://github.com/w00kie"],
+  ["LinkedIn", "https://linkedin.com/in/frejete"],
+  ["Blog", "https://w00kie.com"],
+  ["X", "https://x.com/w00kie"],
+  ["Instagram", "https://instagram.com/w00kie"],
+];
 
 export function Footer() {
   return (
-    <footer className="text-muted-foreground mb-4">
-      <ul className="flex flex-row gap-2 justify-center">
-        <li>
-          <a href="https://w00kie.com">
-            <PuraIcon
-              width={24}
-              height={24}
-              stroke="currentColor"
-              fill="currentColor"
-            />
-          </a>
-        </li>
-        <li>
-          <a href="https://x.com/w00kie">
-            <Twitter
-              width={24}
-              height={24}
-              stroke="currentColor"
-              fill="currentColor"
-            />
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/w00kie">
-            <Github
-              width={24}
-              height={24}
-              stroke="currentColor"
-              fill="currentColor"
-            />
-          </a>
-        </li>
-        <li>
-          <a href="https://linkedin.com/in/frejete">
-            <Linkedin
-              width={24}
-              height={24}
-              stroke="currentColor"
-              fill="currentColor"
-            />
-          </a>
-        </li>
-        <li>
-          <a href="https://instagram.com/w00kie">
-            <Instagram />
-          </a>
-        </li>
-      </ul>
+    <footer className="site-footer" id="contact">
+      <div className="wrap footer-inner">
+        <div>
+          <h2>
+            Find me online<span>.</span>
+          </h2>
+          <ul>
+            {links.map(([name, href]) => (
+              <li key={name}>
+                <a href={href}>
+                  {name} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <a className="back-top" href="#top" aria-label="Back to top">
+          ↑
+        </a>
+      </div>
     </footer>
   );
 }

@@ -1,43 +1,27 @@
 export function Greetings() {
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex flex-col space-y-2 text-4xl font-extrabold tracking-tight lg:text-5xl">
-        <p>Hello,</p>
-        <h1>
-          I'm{" "}
-          <span className="inline-flex flex-col text-indigo-500 h-[calc(theme(fontSize.4xl)*theme(lineHeight.tight))] lg:h-[calc(theme(fontSize.5xl)*theme(lineHeight.tight))] overflow-hidden">
-            <ul className="block animate-text-slide text-left leading-tight [&_li]:block">
-              <li className="bg-gradient-to-r from-teal-300 to-purple-400 bg-clip-text text-transparent">
-                François Rejeté
-              </li>
-              <li className="bg-gradient-to-r from-teal-300 to-purple-400 bg-clip-text text-transparent">
-                ルッジュテ フランソワ
-              </li>
-              <li
-                aria-hidden
-                className="bg-gradient-to-r from-teal-300 to-purple-400 bg-clip-text text-transparent"
-              >
-                François Rejeté
-              </li>
-            </ul>
-          </span>
-        </h1>
-      </div>
-      <div className="flex flex-col space-y-2 text-xl text-muted-foreground">
-        <p className="">
-          I'm a{" "}
-          <span role="image" aria-label="French">
-            🇫🇷
-          </span>{" "}
-          engineer living in{" "}
-          <span role="image" aria-label="Tokyo, Japan">
-            🗼🇯🇵
-          </span>{" "}
-          since 2005 and I've been building stuff on the{" "}
-          <span role="image" aria-label="Web">
-            🌐
-          </span>{" "}
-          for 20 years.
+    <section className="hero" aria-labelledby="name">
+      <div className="hero-art" />
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow hero-location">
+            <span aria-hidden="true" /> Tokyo, Japan
+          </p>
+          <h1 id="name">
+            François
+            <br />
+            Rejeté<span>.</span>
+          </h1>
+          <p className="intro">
+            I’m a French software engineer based in Tokyo since 2005. I build
+            tools for problems I keep running into.
+          </p>
+          <a className="work-link" href="#work">
+            Explore my work <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p className="hero-caption" lang="ja">
+          ルッジュテ フランソワ
         </p>
       </div>
     </section>

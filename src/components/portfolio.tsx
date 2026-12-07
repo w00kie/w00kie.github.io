@@ -1,127 +1,180 @@
-import Github from "@/assets/github.svg?react";
+const featured = [
+  {
+    name: "RSU Buddy",
+    type: "Japan finance",
+    href: "https://rsu.japanfinance.tools",
+    description:
+      "Track RSU vests, employee stock purchases, dividends, and sales. See your income and realized gains in yen for each Japanese tax year.",
+    image: {
+      src: "/work/rsu-buddy.webp",
+      alt: "RSU Buddy dashboard with an annual summary of income and gains in yen",
+    },
+    style: "rsu",
+  },
+  {
+    name: "OffsiteBudget",
+    type: "Team planning",
+    href: "https://offsitebudget.com",
+    description:
+      "Compare destinations for a team offsite, with flights, hotels, and per diems in one budget. I built it after one too many rounds of offsite planning in Excel.",
+    image: {
+      src: "/work/offsite.webp",
+      alt: "OffsiteBudget comparing travel estimates across destinations",
+    },
+    style: "offsite",
+  },
+  {
+    name: "BragJournal",
+    type: "Career tools",
+    href: "https://bragjournal.ai",
+    description:
+      "Save wins and feedback as they happen, then turn them into a draft for your next performance review.",
+    image: {
+      src: "/work/bragjournal.webp",
+      alt: "BragJournal dashboard with achievements and review documents",
+    },
+    style: "brag",
+  },
+  {
+    name: "Kagishi",
+    type: "Open-source CLI",
+    href: "https://www.npmjs.com/package/kagishi-cli",
+    source: "https://github.com/w00kie/kagishi",
+    description:
+      "Generate structured, shell-safe API tokens from a Bun CLI, with a guided wizard and recognizable prefixes.",
+    style: "kagishi",
+  },
+];
 
-function ProjectLink({
-  href,
-  name,
-  githubLink,
-}: {
-  href: string;
-  name: string;
-  githubLink?: string;
-}) {
-  return (
-    <h3 className="inline-flex items-center text-xl font-semibold tracking-tight">
-      <a
-        href={href}
-        className="bg-gradient-to-r from-violet-400 to-purple-300 bg-clip-text text-transparent hover:underline"
-      >
-        {name}
-      </a>{" "}
-      {githubLink && (
-        <a href={githubLink} className="inline-block">
-          <Github className="mx-2 w-5 h-5 fill-current text-purple-300" />
-        </a>
-      )}
-    </h3>
-  );
-}
+const more = [
+  {
+    name: "Japanese Inheritance Tax Calculator",
+    href: "https://japanfinance.tools",
+    source: "https://github.com/w00kie/jpn-inheritance-tax",
+    description:
+      "Estimate Japanese inheritance tax for a cross-border inheritance when the other heirs live overseas.",
+  },
+  {
+    name: "Epic Forge",
+    href: "https://epicforge.app",
+    description:
+      "Create sets of Jira issues from reusable templates and export them as CSV.",
+  },
+  {
+    name: "StellarID",
+    href: "https://stellarid.io",
+    description: "Set up federated Stellar addresses on your own domain.",
+  },
+  {
+    name: "Sunsetter",
+    href: "https://sunset.rejete.com",
+    source: "https://github.com/w00kie/sunsetter",
+    description:
+      "Pick two points on a map to find when the sun rises or sets in that direction.",
+  },
+];
 
 export function Portfolio() {
   return (
-    <section className="flex flex-col gap-6">
-      <h2 className="text-2xl font-semibold tracking-tight">
-        Some of the things I made:
-      </h2>
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <ProjectLink href="https://rsu.japanfinance.tools" name="RSU Buddy" />
-          <p className="text-muted-foreground">
-            A tool for tracking RSU vests, employee stock purchases, dividends,
-            and stock sales for tax season in Japan. It summarizes your income
-            and realized gains in yen by year to help you prepare your tax
-            return.
-          </p>
+    <div className="wrap portfolio">
+      <section id="work" aria-labelledby="work-heading">
+        <div className="section-heading">
+          <h2 id="work-heading">
+            Selected work<span>.</span>
+          </h2>
         </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink
-            href="https://www.npmjs.com/package/kagishi-cli"
-            name="Kagishi"
-            githubLink="https://github.com/w00kie/kagishi"
-          />
-          <p className="text-muted-foreground">
-            An open-source Bun CLI for generating structured API tokens in the
-            style of Stripe, Clerk, and OpenAI keys. It produces prefix-based,
-            shell-safe secrets such as <code>sk_live_...</code> and{" "}
-            <code>whsec_live_...</code>, with sensible production defaults and a
-            guided interactive wizard.
-          </p>
+        <div className="features">
+          {featured.map((project) => (
+            <article className="feature" key={project.name}>
+              <a
+                className={`project-visual ${project.style}`}
+                href={project.href}
+                aria-label={`Open ${project.name}`}
+              >
+                {project.image ? (
+                  <img
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="terminal" aria-hidden="true">
+                    <div className="terminal-bar">
+                      <i />
+                      <i />
+                      <i />
+                      <span>kagishi</span>
+                    </div>
+                    <div className="terminal-body">
+                      <p>
+                        <b>$</b> bunx kagishi-cli
+                      </p>
+                      <p className="terminal-comment">
+                        # Example token formats
+                      </p>
+                      <p>
+                        sk_live_<span>••••••••••••••••</span>
+                      </p>
+                      <p>
+                        whsec_live_<span>•••••••••••••</span>
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </a>
+              <div className="project-copy">
+                <p className="eyebrow">{project.type}</p>
+                <h3>
+                  <a href={project.href}>
+                    {project.name} <span aria-hidden="true">↗</span>
+                  </a>
+                </h3>
+                <p className="project-description">{project.description}</p>
+                {project.source && (
+                  <a
+                    className="source-link"
+                    href={project.source}
+                    aria-label={`${project.name} source on GitHub`}
+                  >
+                    Source on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink
-            href="https://offsitebudget.com"
-            name="OffsiteBudget.com"
-          />
-          <p className="text-muted-foreground">
-            A tool for planning and comparing budgets for company offsites and
-            workshops. Instead of juggling multiple spreadsheets to estimate
-            flights, hotels, and per-diems for distributed teams, it lets you
-            model different locations and scenarios in minutes. I built it after
-            repeatedly running into the same messy Excel process when planning
-            team gatherings.
-          </p>
+      </section>
+      <section className="more" aria-labelledby="more-heading">
+        <div className="section-heading">
+          <h2 id="more-heading">
+            More projects<span>.</span>
+          </h2>
         </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink href="https://bragjournal.ai" name="BragJournal.ai" />
-          <p className="text-muted-foreground">
-            A simple tool that helps people keep track of their professional
-            achievements over time. Users can quickly capture small wins
-            throughout the week and the app turns them into structured summaries
-            that are useful for performance reviews, promotions, or updating a
-            résumé. The goal is to make it effortless to remember the impact of
-            your work.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink
-            href="https://japanfinance.tools"
-            name="Japanese Inheritance Tax Calculator"
-            githubLink="https://github.com/w00kie/jpn-inheritance-tax"
-          />
-          <p className="text-muted-foreground">
-            A simple Japanese Inheritance Tax Calculator. It is meant to cover
-            the case of a foreigner in Japan receiving an inheritance from
-            abroad with all other heirs outside of Japan.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink href="https://epicforge.app" name="EpicForge.app" />
-          <p className="text-muted-foreground">
-            A SaaS tool for Jira power users to quickly clone issue based on
-            their own templates. It automates repetitive tasks, simplifies
-            project management, and streamlines workflows for recurring
-            projects.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink href="https://stellarid.io" name="StellarID.io" />
-          <p className="text-muted-foreground">
-            A SaaS tool which lets you quickly setup federated Stellar addresses
-            for your domain name without the need to install anything.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <ProjectLink
-            href="https://sunset.rejete.com"
-            name="Sunsetter"
-            githubLink="https://github.com/w00kie/sunsetter"
-          />
-          <p className="text-muted-foreground">
-            A python web app running on Cloudflare workers that can calculate,
-            given a point of view and a point of interest (selected on a map) on
-            which day of the year the sun will rise or set in this direction.
-          </p>
-        </div>
-      </div>
-    </section>
+        <ul>
+          {more.map((project) => (
+            <li key={project.name}>
+              <div>
+                <h3>
+                  <a href={project.href}>
+                    {project.name} <span aria-hidden="true">↗</span>
+                  </a>
+                </h3>
+                <p>{project.description}</p>
+              </div>
+              {project.source && (
+                <a
+                  className="source-link"
+                  href={project.source}
+                  aria-label={`${project.name} source on GitHub`}
+                >
+                  Source <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
